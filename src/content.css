@@ -1,0 +1,16 @@
+/* The "1.2K" counter. The exact grey is copied from X's own buttons by content.js
+   (so it matches light, dim and dark themes); the colour below is only a fallback. */
+.vbx-views {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 16px;
+  color: rgb(113, 118, 123);
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+}
