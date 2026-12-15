@@ -2,7 +2,7 @@
  * Views Back for X — content.js  (runs in the extension's isolated world, at document_start)
  *
  * Job: receive { postId: views } from inject.js, remember it in memory (a Map),
- * and show "1.2K" in the action bar of every post on screen.
+ * and show the bar-chart icon and "1.2K" in the action bar of every post on screen.
  *
  * No chrome.* APIs, no network, no storage: the Map lives only until the tab is closed.
  */
@@ -22,6 +22,14 @@
   const MAX_STORED = 20000;           // keep memory small on very long sessions
   const viewsById = new Map();        // postId -> view count (number)
 
+  /** Decimal separator of the page language, so it reads like X's own numbers (2,8K vs 2.8K). */
+  function decimalSeparator() {
+    try {
+      const lang = document.documentElement.lang || navigator.language;
+      return (1.1).toLocaleString(lang).charAt(1) || '.';
+    } catch (e) { return '.'; }
+  }
+
   /** 999 -> "999", 1234 -> "1.2K", 45678 -> "45K", 1300000 -> "1.3M". Truncates like X does. */
   function formatCount(n) {
     if (n < 1000) return String(n);
@@ -30,9 +38,24 @@
       if (n >= size) {
         // Integer math avoids float surprises (e.g. 1.1 * 10 = 11.000000000000002).
         const tenths = Math.floor(n / (size / 10));          // 1234 -> 12
-        return (tenths < 100 ? tenths / 10 : Math.floor(tenths / 10)) + suffix;
+        const text = tenths < 100 ? String(tenths / 10).replace('.', decimalSeparator()) : String(Math.floor(tenths / 10));
+        return text + suffix;
       }
     }
+  }
+
+  /** X's own "analytics" bar-chart icon, drawn in currentColor so it matches the other icons. */
+  function createIcon() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', 'vbx-icon');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', 'M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z');
+    path.setAttribute('fill', 'currentColor');
+    svg.append(path);
+    return svg;
   }
 
   /** The post's id comes from the link around its <time> element: /user/status/123456 */
@@ -54,13 +77,13 @@
     return bars.length ? bars[bars.length - 1] : null;
   }
 
-  /** Create the "1.2K" element and put it right after the like button. */
+  /** Create the icon + number element and put it right after the like button. */
   function createBadge(bar) {
     const badge = document.createElement('div');
     badge.className = 'vbx-views';
     const num = document.createElement('span');
     num.className = 'vbx-num';
-    badge.append(num);
+    badge.append(createIcon(), num);
 
     // Look exactly like X's own counters: copy colour and font from them (works in every theme).
     const reply = bar.querySelector(REPLY_BTN);
@@ -101,7 +124,7 @@
       badge.dataset.id = id;
       badge.dataset.views = String(views);
       badge.querySelector('.vbx-num').textContent = formatCount(views);
-      badge.title = views.toLocaleString('en-US') + ' views';
+      badge.title = views.toLocaleString(document.documentElement.lang || undefined) + ' views';
     }
   }
 

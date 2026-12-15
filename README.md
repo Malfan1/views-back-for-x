@@ -19,7 +19,7 @@ Then open x.com (reload any X tab that was already open). Works in Chrome, Brave
 
 - A small script runs inside x.com's page and watches the responses x.com itself already downloads from `/i/api/graphql/...` (home timeline, profiles, post pages, search, lists, bookmarks...). It reads a **copy** of each response and never changes or blocks the original.
 - It looks for posts that carry `views.count` and remembers `post id → views` in memory.
-- A second script shows `1.2K` in the action bar of each post on screen, using X's own grey so it fits light, dim and dark themes.
+- A second script shows the bar-chart icon and `1.2K` in the action bar of each post on screen, using X's own grey so it fits light, dim and dark themes.
 - If X stops sending the numbers, nothing is shown and the console gets one line: `Views Back for X: X is not sending view counts on this page`.
 
 ## Privacy
