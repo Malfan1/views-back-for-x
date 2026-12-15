@@ -3,7 +3,9 @@
 Shows the view count under every post on x.com again, after X hid it from the web interface.
 It reads the numbers x.com already loads into your browser: no API, no keys, no server.
 
-> 📸 *Before / after screenshot goes here. Save it as `docs/before-after.png` and replace this line with `![Before and after](docs/before-after.png)`.*
+![Views Back for X: view counts shown next to the action bar under each post](docs/screenshot.png)
+
+*The view count (bar-chart icon and number) shown again next to like and bookmark.*
 
 ## Install (5 steps)
 
