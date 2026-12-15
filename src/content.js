@@ -19,6 +19,7 @@
   const LIKE_BTN     = '[data-testid="like"], [data-testid="unlike"]'; // we insert right after it
   // ----------------------------------------------------------------------------------
 
+  const EXACT_BELOW = 100000;         // show the full number under this; abbreviate (123K, 1.3M) above
   const MAX_STORED = 20000;           // keep memory small on very long sessions
   const viewsById = new Map();        // postId -> view count (number)
 
@@ -30,9 +31,9 @@
     } catch (e) { return '.'; }
   }
 
-  /** 999 -> "999", 1234 -> "1.2K", 45678 -> "45K", 1300000 -> "1.3M". Truncates like X does. */
+  /** Exact number below 100,000 (3413, 12431); then 123K, 1.3M. Truncates, never rounds up. */
   function formatCount(n) {
-    if (n < 1000) return String(n);
+    if (n < EXACT_BELOW) return String(n);
     const units = [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
     for (const [size, suffix] of units) {
       if (n >= size) {

@@ -50,7 +50,7 @@ Tick each one with the extension enabled. "Counter" means `1.2K` in the action b
 - [ ] Welcome page opens once on first install only. Reloading/updating the extension does **not** reopen it. (To retest: remove the extension and load it again.)
 - [ ] Nothing about following appears inside x.com itself.
 
-**Number format:** 999 → `999`, 1,234 → `1.2K`, 45,678 → `45K`, 1,300,000 → `1.3M`.
+**Number format:** exact below 100,000 (3413, 12431, 99999), then 100K, 123K, 1.3M, 12M.
 
 ## 3. If X changes its layout: what to update
 
